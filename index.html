@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Pass - Password Strength Checker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#ffffff;
+    width:400px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+h1{
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+    color:#555;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:#ddd;
+    border-radius:10px;
+    margin-top:15px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:red;
+    transition:.4s;
+}
+
+#message{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+ul{
+    margin-top:15px;
+    padding-left:20px;
+    color:#444;
+}
+
+.watermark{
+    text-align:center;
+    margin-top:20px;
+    color:#888;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔒 Password Strength Checker</h1>
+
+<p>Cyber Security Project</p>
+
+<input
+type="password"
+id="password"
+placeholder="Enter your password">
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div id="message"></div>
+
+<ul id="tips"></ul>
+
+<div class="watermark">
+© air.pass.com
+</div>
+
+</div>
+
+<script>
+
+const password=document.getElementById("password");
+const bar=document.getElementById("bar");
+const message=document.getElementById("message");
+const tips=document.getElementById("tips");
+
+password.addEventListener("input",checkPassword);
+
+function checkPassword(){
+
+let pass=password.value;
+
+let score=0;
+
+let suggestion=[];
+
+if(pass.length>=8){
+score++;
+}else{
+suggestion.push("✔ Minimum 8 characters");
+}
+
+if(/[A-Z]/.test(pass)){
+score++;
+}else{
+suggestion.push("✔ Add an uppercase letter");
+}
+
+if(/[a-z]/.test(pass)){
+score++;
+}else{
+suggestion.push("✔ Add a lowercase letter");
+}
+
+if(/[0-9]/.test(pass)){
+score++;
+}else{
+suggestion.push("✔ Add a number");
+}
+
+if(/[!@#$%^&*(),.?":{}|<>]/.test(pass)){
+score++;
+}else{
+suggestion.push("✔ Add a special character");
+}
+
+tips.innerHTML="";
+
+suggestion.forEach(item=>{
+tips.innerHTML+=`<li>${item}</li>`;
+});
+
+if(pass==""){
+bar.style.width="0%";
+message.innerHTML="";
+return;
+}
+
+if(score<=2){
+
+bar.style.width="30%";
+bar.style.background="red";
+message.innerHTML="❌ Weak Password";
+message.style.color="red";
+
+}
+else if(score<=4){
+
+bar.style.width="70%";
+bar.style.background="orange";
+message.innerHTML="⚠ Medium Password";
+message.style.color="orange";
+
+}
+else{
+
+bar.style.width="100%";
+bar.style.background="green";
+message.innerHTML="✅ Strong Password";
+message.style.color="green";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
